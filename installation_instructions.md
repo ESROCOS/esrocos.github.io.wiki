@@ -34,5 +34,3 @@ You will require a working TASTE installation. Currently, we suggest you to use 
 </p>
 
 
-## First steps
-Have a look at our [First Steps Page](/First-Steps) for some use case examples.
