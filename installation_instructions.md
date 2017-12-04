@@ -10,7 +10,7 @@ You will require a working TASTE installation. Currently, we suggest you to use 
 3. cd into tools_src and run Update-TASTE.sh, especially when using the machine for the first time.
 4. go back into the home dir and download the bootstrap file
    ```
-   wget https://raw.githubusercontent.com/ESROCOS/buildconf/stable/install_esrocos;
+   wget https://raw.githubusercontent.com/ESROCOS/buildconf/stable/install_esrocos
    ```
 5. Execute boot strap file
    ```
