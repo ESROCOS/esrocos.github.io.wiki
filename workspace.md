@@ -36,7 +36,7 @@ In this set you will find external libraries like OpenCV or PCL which require ad
 
 The manifest file you can describe the layout of your workspace - which package sources to include and which packages to check out and install from those sources. By default only the core packages are installed after a fresh installation.
 
+## install
 
-
-## workflow/tools
+The install directory is the place where the build system will look for dependencies (in addition to the system-dependent locations). When using Autoproj to build software packages (directly or via the esrocos tools) this the default installation destination.
 
