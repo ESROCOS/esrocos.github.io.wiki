@@ -5,8 +5,8 @@
    * [Autoproj](autoproj)
       * [Configuration Options](Configuration-Options)
 * Tutorial
-   * [Add a third party library](tutorial_third_party_lib)
    * [Develop a component](tutorial_component_development)
    * [System Integration](tutorial_system_integration)
+   * [Add a third party library](tutorial_third_party_lib)
 * Data Types
    * [Array-like types with varying sizes](pseudo_dynamic_data_types)
