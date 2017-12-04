@@ -38,7 +38,7 @@ Autoproj.configuration_option "ENABLE_FEATURE_A", "boolean",
 ```
 
 **Evaluating the selection**<br>
-In this exmaple the user choice of a Configuration Option is evaluated to customize the compilation of a software package.
+In this example the user choice of a Configuration Option is evaluated to customize the compilation of a software package.
 ```ruby
 # In file libs.autobuild of a package set
 cmake_package 'some_package' do |pkg|
@@ -49,5 +49,12 @@ cmake_package 'some_package' do |pkg|
     else
         Autoproj.info "Building 'some_package' without FEATURE_A!"
     end     
+end
+```
+
+This example defines a package only if a special feature is enabled:
+```ruby
+if Autoproj.config.get("ENABLE_FEATURE_A")
+    cmake_package 'some_package'
 end
 ```
