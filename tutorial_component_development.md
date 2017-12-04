@@ -1,0 +1,21 @@
+## Create a project
+
+  ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_create_project.png)
+## Enter dependencies
+  ![enter dependencies](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_enter_dependencies.png)
+  ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_created_project.png)
+## Artifacts in the new project
+
+  ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_new_project_dir.png)
+
+![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_yml.png)
+
+## Fetch dependencies 
+* check out and install dependencies via autoproj
+* types will be compiled into dataview.aadl
+
+## Edit project via TASTE-GUI
+
+## Generate Skeletons
+
+## Build Projects
