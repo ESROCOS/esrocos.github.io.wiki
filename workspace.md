@@ -1,6 +1,6 @@
 # The ESROCOS workspace
 
-![]( esrocos.github.io/images/esrocos_workspace_empty.png )
+![](https://github.com/ESROCOS/esrocos.github.io/images/esrocos_workspace_empty.png )
 
 ## Autoproj
 
@@ -8,13 +8,13 @@ ESROCOS relies on Autoproj as a means to organize and keep sources and dependenc
 
 To understand the architecture of the workspace we take a look into the autproj directory:
 
-![]( esrocos.github.io/images/esrocos_autoproj.png )
+![](https://github.com/ESROCOS/esrocos.github.io/images/esrocos_autoproj.png )
 
 The contents of this directory correspond directly to the ESROCOS/buildconf repository on the branch you selected during installation. Among template files and shared CMake code (another tool which as part of the ESROCOS workflow) we find the very central ``manifest`` and the ``remotes`` directory.
 
 ## remotes
 
-![]( esrocos.github.io/images/esrocos_remotes.png )
+![](https://github.com/ESROCOS/esrocos.github.io/images/esrocos_remotes.png )
 
 In the remotes directory we find subdirectories corresponding to the package-set repositories of the ESROCOS project, which in turn bundle access to software-components which are managed as repositories in their own right (such as the workflow tools, the esrocos types or tutorial packages) or can be accessed from other sources (e.g. as downloadable archives). To read more about package-sets in general please consult the Autoproj documentation.
 
