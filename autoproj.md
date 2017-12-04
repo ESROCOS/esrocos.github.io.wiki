@@ -1,3 +1,10 @@
+# Autoproj
+Autoproj allows to easily install and maintain software that is under source code form (usually from a version control system). It has been designed to support a package-oriented development process, where each package can have its own version control repository (think “distributed version control”).
+
+##### External Links
+* [Main Documentation](https://www.rock-robotics.org/master/documentation/autoproj/index.html)
+
+
 ## Configuration Options
 Autoproj supports adding user decision in the installation process of a software system. They can be used to local customization of the installation on a users PC. For example they can be used to let the user decide whether he requires a certain feature or not, or which particular implementation of a selection of possible choices for a technology he wants to use.
 
