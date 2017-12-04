@@ -8,7 +8,7 @@
 
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_new_project_dir.png)
 
-![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_yml.png)
+  ![esrocos.yml](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_yml.png)
 
 ## Fetch dependencies 
 * check out and install dependencies via autoproj
@@ -16,6 +16,9 @@
 
 ## Edit project via TASTE-GUI
 
+  ![dataview](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_dataview.png)
+  ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_taste_function.png)
+
 ## Generate Skeletons
 
-## Build Projects
+## Build Project
