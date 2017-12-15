@@ -24,11 +24,13 @@
 * Under dataview to the left all the imported data types
 * on the right the canvas, create a function by using the context menu (right click) and choose ``new function``
 
-  ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_define_driver.png)
-
 Various settings can be set for the function, one of the more important being the source language which we will set to C++ (cpp)
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_function_parameters.png)
+
+A PI is ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. A cycle length of 100ms is set.
+
+  ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_define_driver.png)
 
 * An RI is an outgoing connection. It can be called from within the function and will call the code of the method it is connected to.
 
