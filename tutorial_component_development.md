@@ -12,13 +12,13 @@
 
 ## Fetch dependencies 
 
-''esrocos_fetch_dependencies''
+``esrocos_fetch_dependencies``
 * check out and install dependencies via autoproj
 * types will be compiled into dataview.aadl
 
 ## Edit project via TASTE-GUI
 
-''esrocos_edit_project''
+``esrocos_edit_project``
 
   ![dataview](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_dataview.png)
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_taste_function.png)
