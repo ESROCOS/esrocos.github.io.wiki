@@ -19,7 +19,7 @@ You will require a working TASTE installation. Currently, we suggest you to use 
    ```
    During the installation process you'll be asked a few questions. Choose the following options:
    * When asked for the access protocoll for git repositories, choose `http`. If you want to use ssh access, make sure you have created an ssh-key via ssh-keygen and associated it with your github.com account.
-     ![Git access protocol selection](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/installation-git_source.png)
+     ![Git access protocol selection](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/installation/installation-git_source.png)
    * When asked to select an ESROCOS version to install, choose `stable` for the latest tested release, `master` for the latest developments which might contain any number of bugs. 
     For a standard installation you should stick to the default options given by the installation script.
 6. Initialize Workspace
