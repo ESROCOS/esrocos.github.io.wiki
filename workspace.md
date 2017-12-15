@@ -1,6 +1,6 @@
 # The ESROCOS workspace
 
-  ![The workspace after installation](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_workspace_empty.png)
+  ![The workspace after installation](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/workspace/esrocos_workspace_empty.png)
 
 ## Autoproj
 
@@ -8,13 +8,13 @@ ESROCOS relies on Autoproj as a means to organize and keep sources and dependenc
 
 To understand the architecture of the workspace we take a look into the autproj directory:
 
-  ![The autoproj folder](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_autoproj.png )
+  ![The autoproj folder](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/workspace/esrocos_autoproj.png )
 
 The contents of this directory correspond directly to the ESROCOS/buildconf repository on the branch you selected during installation. Among template files and shared CMake code (another tool which as part of the ESROCOS workflow) we find the very central ``manifest`` and the ``remotes`` directory.
 
 ## remotes
 
-  ![The package sets](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_remotes.png )
+  ![The package sets](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/workspace/esrocos_remotes.png )
 
 In the remotes directory we find subdirectories corresponding to the package-set repositories of the ESROCOS project, which in turn bundle access to software-components which are managed as repositories in their own right (such as the workflow tools, the esrocos types or tutorial packages) or can be accessed from other sources (e.g. as downloadable archives). To read more about package-sets in general please consult the Autoproj documentation.
 
@@ -32,7 +32,7 @@ In this set you will find external libraries like OpenCV or PCL which require ad
 
 ## manifest
 
-  ![The manifest file](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/esrocos_manifest.png)
+  ![The manifest file](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/workspace/esrocos_manifest.png)
 
 The manifest file you can describe the layout of your workspace - which package sources to include and which packages to check out and install from those sources. By default only the core packages are installed after a fresh installation.
 
