@@ -20,8 +20,13 @@
 
 ``esrocos_edit_project``
 
-  ![dataview](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_dataview.png)
-  ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_taste_function.png)
+* taste GUI
+* Under dataview to the left all the imported data types
+* on the right the canvas, create a function by using the context menu (right click) and choose ``new function``
+
+  ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_define_driver.png)
+
+  ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_function_parameters.png)
 
 ## Generate Skeletons
 
