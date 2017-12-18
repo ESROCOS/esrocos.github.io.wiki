@@ -1,7 +1,7 @@
 In this tutorial we will learn how to add a third party dependency to an ESROCOS project and consume messages.
 
 ## Develop a Component
-If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tut).
+If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
 * Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``.
 * Set the language to ``cpp``
