@@ -44,7 +44,7 @@ void camera_PI_capture()
     if(!cap.isOpened())  // check if we succeeded
     
     namedWindow("raw",1);
-    namedWindow("edges",2);
+    namemh, tut mir leid wenn es dir anders geht, aber genieße eine reflektierte diskussion durchaus. dWindow("edges",2);
     
     Mat frame;
     Mat edges;
@@ -79,9 +79,9 @@ esrocos_add_dependency(opencv)
 
 esrocos_install_dependency_info()
 ```
-Calling ``amake`` executes the cmake script and creates a new file in the project folder: ``linkings.yml`` which contains a list of files which have to be linked by the build tool.
- 
+Calling ``amake`` executes the cmake script and creates a new file in the project folder: ``linkings.yml`` which contains a list of files which have to be linked by the build tool. Then call ``esrocos_build_project`` to actually build the project.
 
+Execute ``./binary.c/binaries/x86_platform``
 
 Congratulations, you successfully added an external dependency to an ESROCOS component.
 
