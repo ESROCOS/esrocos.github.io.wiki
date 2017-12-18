@@ -1,5 +1,8 @@
-In this tutorial we will learn how to add a third party dependency to an ESROCOS project and consume messages.
+In this tutorial we will learn two things:
+* How to add a third party dependency to an ESROCOS project
+* How to reuse previously developed components
 
+Prerequisites:
 Please make sure a camera device with id 0 (``video0``) is available on your machine.
 
 ## Create a Component
@@ -7,12 +10,21 @@ If you do not know how to create an ESROCOS component, please have a look into t
 
 * Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``, When asked for dependencies, enter ``external/opencv``
 * Checkout and install dependencies via ``esrocos_fetch_dependencies``
-* Set the language to ``cpp``
-* Add a function ``camera`` with a sporadic PI and call it ``capture``
-* Also add a function test_driver with an RI and connect it to the ``capture`` PI.
-* Add a cyclic PI to the test_driver which calls the RI.
-* Leave the gui and generate the code skeletons with ``esrocos_generate_skeletons``
-* go into newly created camera folder and edit the ``camera.cc`` file
+
+Open the taste GUI via ``esrocos_edit_project``
+
+* Add a function ``camera`` * Set the language to ``cpp``
+* Add a sporadic PI and call it ``capture``
+* Right click on the Interface entry and select ``import InterfaceView``
+* Go to ``~/tools-inst/share/component_library/tutorial_driver`` and select ``interfaceview.aadl``
+* Add a driver component to the canvas and connect it with the PI of the camera function
+  * Should the trigger_out RI be automatically renamend into "capture", right-click the RI and rename it back to "trigger_out"
+
+Switch to the DeploymentView Canvas and add a x86 Linux core to the Deployment, then rightclick on the node and use the ``bind all`` function to add both functions to the deployment system.
+
+Then leave the gui and generate the code skeletons with ``esrocos_generate_skeletons``
+
+Then cd into the newly created camera folder and edit the ``camera.cc`` file to look like this:
 
 ```
 #include "camera.h"
