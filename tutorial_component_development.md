@@ -40,6 +40,37 @@ A PI is ingoing connection, in this case it is supposed to be called not from ex
 
 ## Generate Skeletons
 
-## Build Project
+
+``esrocos_generate_skeletons``
 
 ## Pack it for reuse
+
+In this tutorial we will not build the project (as it would fulfill no purpose after all) but pack it to be reused later on.
+
+Rename the module from TASTE-DataView to "MyExported-Dataview" (for instance).
+
+(do the same in the .acn if you kept it)
+
+3) Click on the InterfaceView tab and create a function. e.g. MyFunction
+
+4) Generate the function skeletons and edit the code..
+
+5) Go to the shell and zip it:
+
+$ zip myfunction.zip myfunction/*
+
+6) In the Interface view editor, double-click on the function to edit the properties
+
+7) Right click on Source Text and select the file named "myfunction.zip" that you just created.
+
+8) Create a directory to export the function:
+
+$ mkdir ~/tool-inst/share/components_library/myfunction
+
+9) In the Interface View editor, right click on the function and select Export Functions -> Select the folder you just created
+It will ask you for an export name: change the default "interfaceview" with "Myfunction"
+
+10) go to your export folder (~/tool-inst/share/components_library/myfunction) and rename the ASN.1 file:
+
+$ mv DataView.asn MyExportedFunction_DataView.asn
+$ taste-update-data-view MyExportedFunction_DataView.asn
