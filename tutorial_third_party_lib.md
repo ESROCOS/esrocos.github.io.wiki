@@ -5,9 +5,10 @@ Please make sure a camera device with id 0 (``video0``) is available on your mac
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
-When asked for dependencies, enter ``external/opencv``
 
-* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``.
+
+* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``, When asked for dependencies, enter ``external/opencv``
+* Checkout and install dependencies via ``esrocos_fetch_dependencies``
 * Set the language to ``cpp``
 * Add a function ``camera`` with a sporadic PI and call it ``capture``
 * Also add a dummy function with an RI and connect it to the ``capture`` PI.
@@ -47,7 +48,9 @@ void camera_PI_capture()
 ```
 
 ## Add External Dependency
+
 ## Digression: External Dependency Handling
+
 ## Linking and Building External Libraries
 
 Congratulations, you successfully added an external dependency to an ESROCOS component.
