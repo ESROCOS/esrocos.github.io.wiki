@@ -44,37 +44,49 @@ A PI is ingoing connection, in this case it is supposed to be called not from ex
 
 ## Generate Skeletons
 
-
 ``esrocos_generate_skeletons``
+
+There will be a new folder ``driver`` with automatically generated ``driver.cc`` and ``driver.h``. Also another one for the test function but we can ignore that at this point. The header file normally needs no manipulation.
+
+We edit the code of driver.cc to call the RI method defined in the header:
+
+```
+#include "driver.h"
+
+void driver_startup()
+{
+    /* Write your initialization code here,
+       but do not make any call to a required interface. */
+}
+
+void driver_PI_trigger()
+{
+  driver_RI_trigger_out();    
+}
+
+```
 
 ## Pack it for reuse
 
 In this tutorial we will not build the project (as it would fulfill no purpose after all) but pack it to be reused later on.
 
-Rename the module from TASTE-DataView to "MyExported-Dataview" (for instance).
+1) Step out of the fucnction directory into the project folder and pack the source folder: 
+``zip driver.zip driver/*``
 
-(do the same in the .acn if you kept it)
+2) Create a directory to export the function to:
+``mkdir ~/tool-inst/share/components_library/tutorial_driver``
 
-3) Click on the InterfaceView tab and create a function. e.g. MyFunction
+Go back to edit mode via ``esrocos_edit_project``:
 
-4) Generate the function skeletons and edit the code..
+3) In the Interface view editor, double-click on the function to edit the properties, right click on Source Text and select the file named "driver.zip" that you just created.
 
-5) Go to the shell and zip it:
+4) In the Interface View editor, right click on the function and select Export Functions -> Select the folder you just created. It will ask you for an export name: change the default "interfaceview" with "tutorial_driver"
 
-$ zip myfunction.zip myfunction/*
+go to your export folder ``cd ~/tool-inst/share/components_library/tutorial_driver`` remove the auto-generated dataview aadl file and generate a new one:
 
-6) In the Interface view editor, double-click on the function to edit the properties
+```
+rm tutorial_driver_dv.aadl
+taste-update-data-view tutorial_driver.asn
+```
 
-7) Right click on Source Text and select the file named "myfunction.zip" that you just created.
-
-8) Create a directory to export the function:
-
-$ mkdir ~/tool-inst/share/components_library/myfunction
-
-9) In the Interface View editor, right click on the function and select Export Functions -> Select the folder you just created
-It will ask you for an export name: change the default "interfaceview" with "Myfunction"
-
-10) go to your export folder (~/tool-inst/share/components_library/myfunction) and rename the ASN.1 file:
-
-$ mv DataView.asn MyExportedFunction_DataView.asn
-$ taste-update-data-view MyExportedFunction_DataView.asn
+Congratulations, you developed a driver component and exported it on your system so it can be reused in future system integration.
