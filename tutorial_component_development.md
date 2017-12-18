@@ -38,6 +38,10 @@ A PI is ingoing connection, in this case it is supposed to be called not from ex
 
 * It can be set to expect a parameter to be passed to the receiving function
 
+## Create dummy functions
+
+* at the moment taste cannot generate skeletons for unconnected Interfaces
+
 ## Generate Skeletons
 
 
