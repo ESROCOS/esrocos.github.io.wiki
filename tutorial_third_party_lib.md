@@ -1,5 +1,7 @@
 In this tutorial we will learn how to add a third party dependency to an ESROCOS project and consume messages.
 
+Please make sure a camera device with id 0 (``video0``) is available on your machine.
+
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
