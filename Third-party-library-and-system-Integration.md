@@ -8,17 +8,16 @@ Please make sure a camera device with id 0 (``video0``) is available on your mac
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
-* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``, When asked for dependencies, enter ``external/opencv``
+* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``, When asked for dependencies, enter ``types/base`` and ``external/opencv``
 * Checkout and install dependencies via ``esrocos_fetch_dependencies``
 
 Open the taste GUI via ``esrocos_edit_project``
 
-* Add a function ``camera`` * Set the language to ``cpp``
-* Add a sporadic PI and call it ``capture``
+* Add a function ``camera`` edit its properties and set the language to ``cpp``
+* Add a sporadically called PI and name it ``capture``
 * Right click on the Interface entry and select ``import InterfaceView``
 * Go to ``~/tools-inst/share/component_library/tutorial_driver`` and select ``interfaceview.aadl``
 * Add a driver component to the canvas and connect it with the PI of the camera function
-  * Should the trigger_out RI be automatically renamend into "capture", right-click the RI and rename it back to "trigger_out"
 
 Switch to the DeploymentView Canvas and add a x86 Linux core to the Deployment, then rightclick on the node and use the ``bind all`` function to add both functions to the deployment system.
 
