@@ -34,7 +34,7 @@ On the canvas to the right, create a TASTE function by using the context menu (r
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_function_parameters.png)
 
-A PI is ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. A cycle length of 100ms is set.
+A taste project is made up of functions connected over ``Required Interfaces (RI)`` and ``Provided Interfaces (PI)``. We begin with adding an PI to our new driver function and editing its properties. A PI is an ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. We set the period and the other settings to 100ms each.
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_define_driver.png)
 
