@@ -3,7 +3,7 @@ In this tutorial we will learn two things:
 * How to reuse previously developed components
 
 Prerequisites:
-Please make sure a camera device with id 0 (``video0``) is available on your machine.
+Please make sure a camera device with id 0 (``video0``) is available on your machine. In a VirtualBox System, this is possible with the extension package under the PUEL licence.
 
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
