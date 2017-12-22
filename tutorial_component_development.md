@@ -34,27 +34,21 @@ On the canvas to the right, create a TASTE function by using the context menu (r
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_function_parameters.png)
 
-A taste project is made up of functions connected over ``Required Interfaces (RI)`` and ``Provided Interfaces (PI)``. We begin with adding an PI to our new driver function and editing its properties. A PI is an ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. We set the name to ``clock`` and the period and the other time settings to 100ms each.
+A taste project is made up of functions connected over ``Required Interfaces (RI)`` and ``Provided Interfaces (PI)``. We begin with adding an PI to our new driver function and editing its properties. A PI is an ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. We set the name to ``trigger`` and the period and the other time settings to 100ms each.
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_define_driver.png)
 
-Analogous we add an RI which is an outgoing connection. It can be called from within the function and will call the code of the method it is later connected to. Edit its properties by right-clicking and selecting ``edit properties`` and set ``inherits from PI`` to ``false``.
+Analogous we add an RI which is an outgoing connection. It can be called from within the function and will in turn call the code of the method it is later connected to. Edit its properties by right-clicking and selecting ``edit properties`` and set ``inherits from PI`` to ``false``. Further settings include the parameters the RI-Method needs to be called with.
 
 ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_ri.png)
 
-* It can be set to expect a parameter to be passed to the receiving function
+## Create a test function
 
-## Create dummy functions
-
-* at the moment taste cannot generate skeletons for unconnected Interfaces
+To be able to test the driver add a second function named ``test_consumer`` with a PI which can be called sporadically and connect it via drag and drop with the driver.
 
 ## Generate Skeletons
 
-``esrocos_generate_skeletons``
-
-There will be a new folder ``driver`` with automatically generated ``driver.cc`` and ``driver.h``. Also another one for the test function but we can ignore that at this point. The header file normally needs no manipulation.
-
-We edit the code of driver.cc to call the RI method defined in the header:
+Save your work and return to the shell. Call ``esrocos_generate_skeletons`` to generate code skeletons for your functions. There will be a new folder ``driver`` with automatically generated ``driver.cc`` and ``driver.h``. Also another one for the test function but we can ignore that at this point. The header file normally needs no manipulation. Open and edit the code of driver.cc to call the RI method defined in the header:
 
 ```
 #include "driver.h"
