@@ -34,11 +34,11 @@ On the canvas to the right, create a TASTE function by using the context menu (r
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_function_parameters.png)
 
-A taste project is made up of functions connected over ``Required Interfaces (RI)`` and ``Provided Interfaces (PI)``. We begin with adding an PI to our new driver function and editing its properties. A PI is an ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. We set the name to ``trigger`` and the period and the other time settings to 100ms each.
+A taste project is made up of functions connected over ``Required Interfaces (RI)`` and ``Provided Interfaces (PI)``. We begin with adding an PI to our new driver function and editing its properties. A PI is an ingoing connection, in this case it is supposed to be called not from external modules but cyclic to drive our system. We set the name to ``clock`` and the period and the other time settings to 100ms each.
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_define_driver.png)
 
-Analogous we add an RI which is an outgoing connection. It can be called from within the function and will in turn call the code of the method it is later connected to. Edit its properties by right-clicking and selecting ``edit properties`` and set ``inherits from PI`` to ``false``. Further settings include the parameters the RI-Method needs to be called with.
+Analogous we add an RI which is an outgoing connection. It can be called from within the function and will in turn call the code of the method it is later connected to. Edit its properties by right-clicking and selecting ``edit properties`` and set ``inherits from PI`` to ``false`` and rename it to ``trigger_out``. Further settings include the parameters the RI-Method needs to be called with.
 
 ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_ri.png)
 
@@ -59,7 +59,7 @@ void driver_startup()
        but do not make any call to a required interface. */
 }
 
-void driver_PI_trigger()
+void driver_PI_clock()
 {
   driver_RI_trigger_out();    
 }
