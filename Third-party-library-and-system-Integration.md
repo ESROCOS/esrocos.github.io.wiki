@@ -44,7 +44,7 @@ void camera_PI_capture()
     if(!cap.isOpened())  // check if we succeeded
     
     namedWindow("raw",1);
-    namemh, tut mir leid wenn es dir anders geht, aber genieße eine reflektierte diskussion durchaus. dWindow("edges",2);
+    namedWindow("edges",2);
     
     Mat frame;
     Mat edges;
