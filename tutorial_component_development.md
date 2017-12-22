@@ -5,31 +5,32 @@ After installig ESROCOS, step into the esrocos workspace and source the environm
 
 ## Enter dependencies
 
-The ESROCOS project creation workflow starts with an interactive dialogue questioning for some information about you and the project. Most important however is the information on other packages the new project should depend on. For this tutorial our project depends on one package: ``types/base`` provides the most central ESROCOS data types needed for every ESROCOS development.
+The ESROCOS project creation workflow starts with an interactive dialogue questioning for some information about you and the project. Most important however is the information on other packages the new project should depend on. For this tutorial our project depends on two packages: ``types/base`` and ``types/core`` provide the most central ESROCOS data types.
 
   ![enter dependencies](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_enter_dependencies.png)
+
+With that information, the ESROCOS tool will do some processing and will create a project folder together with the first artifacts and files.
+
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_created_project.png)
+
+
 ## Artifacts in the new project
 
+Step into the projects folder you just created and have a look around.
+
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_new_project_dir.png)
+
+Of all the files, the ``esrocos.yml`` is perhaps the most central: In it, you will find all the information you entered during project creation. Here you can add/edit the description of the project as well as the dependencies, the format of the yml structures correspond to the configuration files found in Autoproj, so don't let it confuse you.
 
   ![esrocos.yml](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_yml.png)
 
 ## Fetch dependencies 
-
-``esrocos_fetch_dependencies``
-* check out and install dependencies via autoproj
-* types will be compiled into dataview.aadl
-
+After every time you edit the esrocos.yml or just after creating a project (like now) you have to call ``esrocos_fetch_dependencies`` to let autoproj checkout and install the stated dependencies. Also all data types will be compiled by ``asn2aadlplus`` into one ``<projectname>_dv.aadl`` file, so the types will be provided to the taste GUI.
+ 
 ## Edit project via TASTE-GUI
+Next, call ``esrocos_edit_project`` to open your project in the TASTE GUI. On the left side under the bullet "dataview" you will find all the data types you imported to the project which are now usable within the TASTE GUI.
 
-``esrocos_edit_project``
-
-* taste GUI
-* Under dataview to the left all the imported data types
-* on the right the canvas, create a function by using the context menu (right click) and choose ``new function``
-
-Various settings can be set for the function, one of the more important being the source language which we will set to C++ (cpp)
+On the canvas to the right, create a TASTE function by using the context menu (right click) and choose ``new function`` or using the ``FU`` button in the toolbar on top. Various settings can be set for the function by right-clicking on it and selecting "edit properties". Rename it to ``driver`` and set the source language to C++ (cpp). 
 
   ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_function_parameters.png)
 
