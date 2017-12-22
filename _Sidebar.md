@@ -6,7 +6,6 @@
       * [Configuration Options](Configuration-Options)
 * Tutorial
    * [Develop a component](tutorial_component_development)
-   * [Use a third party library](tutorial_third_party_lib)
-   * [Integrate Components into a system](tutorial_system_integration)
+   * [Third party library and system Integration](Third party library and system Integration)
 * Data Types
    * [Array-like types with varying sizes](pseudo_dynamic_data_types)
