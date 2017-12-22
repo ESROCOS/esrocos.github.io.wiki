@@ -1,7 +1,12 @@
 ## Create a project
+After installig ESROCOS, step into the esrocos workspace and source the environment script to provide access to the ESROCOS workflow tools ``. env.sh``. Then call ``esrocos_create_project`` with the argument "tutorial_driver" to create your first esrocos component. 
 
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_create_project.png)
+
 ## Enter dependencies
+
+The ESROCOS project creation workflow starts with an interactive dialogue questioning for some information about you and the project. Most important however is the information on other packages the new project should depend on. For this tutorial our project depends on one package: ``types/base`` provides the most central ESROCOS data types needed for every ESROCOS development.
+
   ![enter dependencies](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_enter_dependencies.png)
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_created_project.png)
 ## Artifacts in the new project
