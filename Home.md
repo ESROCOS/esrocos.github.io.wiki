@@ -1,3 +1,7 @@
+<p align="center">
+<img src="https://esrocos.github.io/images/logo-square.png" height="200px">
+</p>
+
 ### Welcome to the ESROCOS wiki
 This wiki contains the documentation for the ESROCOS software project. It serves as projects as well as developer documentation for those working on ESROCOS or wishing to do so.
 
