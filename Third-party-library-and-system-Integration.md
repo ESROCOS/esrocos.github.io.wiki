@@ -5,6 +5,12 @@ In this tutorial we will learn two things:
 Prerequisites:
 Please make sure a camera device with id 0 (``video0``) is available on your machine. In a VirtualBox System, this is possible with the extension package under the PUEL licence.
 
+>
+> **HINT:** If you're using the TASTE-VM with VirtualBox, you'll maybe need the *VirtualBox Oracle VM VirtualBox Extension Pack* to enable USB 2.2 / USB 3.0 to get a USB camera to work. The VirtualBox Extension Pack is available for Download at the  [VirtualBox Website](https://www.virtualbox.org/wiki/Downloads).
+>
+> After installing the Extension Pack, newer USB versions can be enabled in the Virtual Machine's settings. To forward a camera to the virtual machine, select a camera from `Devices/Webcams` within the main window of the running virtual machine.
+>
+
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
