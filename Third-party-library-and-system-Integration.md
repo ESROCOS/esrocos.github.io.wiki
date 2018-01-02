@@ -14,7 +14,8 @@ Please make sure a camera device with id 0 (``video0``) is available on your mac
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
-* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``, When asked for dependencies, enter ``types/base`` and ``external/opencv``
+* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``
+* You won't need *OS dependencies*. When asked for *package dependencies*, enter ``types/base`` and ``external/opencv``.
 * Checkout and install dependencies via ``esrocos_fetch_dependencies``
 
 Open the taste GUI via ``esrocos_edit_project``
