@@ -40,3 +40,11 @@ The manifest file you can describe the layout of your workspace - which package 
 
 The install directory is the place where the build system will look for dependencies (in addition to the system-dependent locations). When using Autoproj to build software packages (directly or via the esrocos tools) this the default installation destination.
 
+## naming convention - libraries
+
+The following naming convention is followed in ESROCOS repositories: <scope>-<type>_<name> for example drivers-imu_stim300. This repository is installed in the folder drivers/imu_stim300.
+
+## naming convention - models
+
+When a TASTE/AADL model is created to integrate a library, it is recommended to use the same name for the library and the Taste component, e.g., drivers/imu_stim300 and drivers/taste/imu_stim300. Therefore, the git repository name is drivers-taste-imu_stim300.
+
