@@ -42,9 +42,9 @@ The install directory is the place where the build system will look for dependen
 
 ## naming convention - libraries
 
-The following naming convention is followed in ESROCOS repositories: <scope>-<type>_<name> for example drivers-imu_stim300. This repository is installed in the folder drivers/imu_stim300.
+The following naming convention is followed in ESROCOS repositories: `<scope>-<type>_<name>` for example `drivers-imu_stim300`. This repository is installed in the folder `drivers/imu_stim300`.
 
 ## naming convention - models
 
-When a TASTE/AADL model is created to integrate a library, it is recommended to use the same name for the library and the Taste component, e.g., drivers/imu_stim300 and drivers/taste/imu_stim300. Therefore, the git repository name is drivers-taste-imu_stim300.
+When a TASTE/AADL model is created to integrate a library, it is recommended to use the same name for the library and the Taste component, e.g., `drivers/imu_stim300` and `drivers/taste/imu_stim300`. Therefore, the GIT repository name is `drivers-taste-imu_stim300`.
 
