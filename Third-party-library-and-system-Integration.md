@@ -85,7 +85,7 @@ esrocos_add_dependency(opencv)
 
 esrocos_install_dependency_info()
 ```
-Calling ``amake`` executes the cmake script and creates a new file in the project folder: ``linkings.yml`` which contains a list of files which have to be linked by the build tool. Then call ``esrocos_build_project`` to actually build the project.
+Calling ``amake`` executes the cmake script and creates a new file in the project folder: ``linkings.yml`` which contains a list of files which have to be linked by the build tool. Then it will proceed to configure and call the build script which then assembles your project.
 
 Execute ``./binary.c/binaries/x86_platform``
 
