@@ -1,7 +1,5 @@
 ## Create a project
-After installig ESROCOS, step into the esrocos workspace and source the environment script to provide access to the ESROCOS workflow tools ``. env.sh``. Then call ``esrocos_create_project`` with the argument "tutorial_driver" to create your first esrocos component. 
-
-  ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_create_project.png)
+After installig ESROCOS, step into the esrocos workspace and source the environment script to provide access to the ESROCOS workflow tools ``. env.sh``. Then call ``esrocos_create_project`` with the argument "tutorial-driver" to create your first esrocos component. 
 
 ## Enter dependencies
 
