@@ -44,7 +44,7 @@ include($ENV{ESROCOS_CMAKE})
 esrocos_init()
 
 esrocos_add_dependency(PARTITION x86_partition
-                       MODULES   tutorial-cam_capture
+                       MODULES   tutorial-cam_capture)
 ```
 
 By calling ``amake`` the cmake script is executed and the linking information is collected in build/linkings.yml
