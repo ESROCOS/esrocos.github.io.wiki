@@ -7,6 +7,6 @@
 * Tutorials
    * [Develop a reusable component](tutorial_component_development)
    * [Third party library integration](Third-party-library-integration)
-   * [Esrocos system integration](tutorial_system_integration)
+   * [Esrocos system integration](system_integration)
 * Core
    * [Base Types with varying size](pseudo_dynamic_data_types)
