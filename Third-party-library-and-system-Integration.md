@@ -78,10 +78,10 @@ esrocos_init()
 
 esrocos_export_function("cam-capture" "tutorial/cam-capture")
 
-esrocos_export_pkg-config_info( VERSION 1.0
-                                DESCRIPTION "none"
-                                REQUIRES opencv
-                              ) 
+esrocos_export_pkgconfig( VERSION 1.0
+                          DESCRIPTION "none"
+                          REQUIRES opencv
+                        ) 
 ```
 
 These commands will export your function to be reused and add an pkg-config file containing the linking information for the builder.
