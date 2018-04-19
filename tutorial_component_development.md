@@ -3,7 +3,7 @@ After installig ESROCOS, step into the esrocos workspace and source the environm
 
 ## Enter dependencies
 
-The ESROCOS project creation workflow starts with an interactive dialogue questioning for some information about you and the project. Most important however is the information on other packages the new project should depend on. For this tutorial our project depends on two packages: ``types/base`` and ``types/core`` provide the most central ESROCOS data types.
+The ESROCOS project creation workflow starts with an interactive dialogue questioning for some information about you and the project. Most important however is the information on other packages the new project should depend on. For this tutorial our project depends on only one package: ``types/base`` a package which provides the most central ESROCOS data types.
 
   ![enter dependencies](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_enter_dependencies.png)
 
@@ -11,14 +11,13 @@ With that information, the ESROCOS tool will do some processing and will create 
 
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_created_project.png)
 
-
 ## Artifacts in the new project
 
 Step into the projects folder you just created and have a look around.
 
   ![esrocos_create_project](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_new_project_dir.png)
 
-Of all the files, the ``esrocos.yml`` is perhaps the most central: In it, you will find all the information you entered during project creation. Here you can add/edit the description of the project as well as the dependencies, the format of the yml structures correspond to the configuration files found in Autoproj, so don't let it confuse you.
+Of all the files, the ``esrocos.yml`` is the most central: In it, you will find all the information you entered during project creation. Here you can add/edit the description of the project as well as the dependencies, the format of the yml structures correspond to the configuration files found in Autoproj, so don't let it's syntax confuse you.
 
   ![esrocos.yml](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_yml.png)
 
@@ -40,13 +39,9 @@ Analogous we add an RI which is an outgoing connection. It can be called from wi
 
 ![create a function](https://github.com/ESROCOS/esrocos.github.io/blob/master/images/create_component/esrocos_ri.png)
 
-## Create a test function
-
-To be able to test the driver add a second function named ``test_consumer`` with a PI which can be called sporadically and connect it via drag and drop with the driver.
-
 ## Generate Skeletons
 
-Save your work and return to the shell. Call ``esrocos_generate_skeletons`` to generate code skeletons for your functions. There will be a new folder ``driver`` with automatically generated ``driver.cc`` and ``driver.h``. Also another one for the test function but we can ignore that at this point. The header file normally needs no manipulation. Open and edit the code of driver.cc to call the RI method defined in the header:
+Save your work and return to the shell. Call ``esrocos_generate_skeletons`` to generate code skeletons for your functions. There will be a new folder ``driver`` with automatically generated ``driver.cc`` and ``driver.h``. The header file normally needs no manipulation. Open and edit the code of driver.cc to call the RI method defined in the header:
 
 ```
 #include "driver.h"
@@ -64,7 +59,29 @@ void driver_PI_clock()
 
 ```
 
-## Pack it for reuse
+# Prepare CMakelists.tx
+
+The building and installation of ESROCOS relies on CMake. That's why you find a CMakeLists.txt template in your projects folder. Edit it with your favourite text editor and make sure it has the following contents:
+
+```
+cmake_minimum_required(VERSION 3.2)
+
+project(tutorial-driver)
+
+include($ENV{ESROCOS_CMAKE})
+
+#required function call to set up esrocos
+esrocos_init()
+
+esrocos_export_function("driver" "tutorial/driver")
+
+```
+
+The last line will zip the folder ``driver`` and install it at the local workspace install folder in the subdirectory ``tutorial/driver`` from which it can be imported into the projects. As the driver component is not dependend on other library, exporting linking information is not neccessary.
+
+<!--Old Version:
+
+# Pack it for reuse
 
 In this tutorial we will not build the project (as it would fulfill no purpose after all) but pack it to be reused later on.
 
@@ -86,5 +103,6 @@ go to your export folder ``cd ~/tool-inst/share/components_library/tutorial_driv
 rm tutorial_driver_dv.aadl
 taste-update-data-view tutorial_driver.asn
 ```
+-->
 
 Congratulations, you developed a driver component and exported it on your system so it can be reused in future system integration.
