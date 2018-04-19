@@ -59,7 +59,7 @@ void driver_PI_clock()
 
 ```
 
-# Prepare CMakelists.tx
+# Prepare CMakeLists.txt
 
 The building and installation of ESROCOS relies on CMake. That's why you find a CMakeLists.txt template in your projects folder. Edit it with your favourite text editor and make sure it has the following contents:
 
