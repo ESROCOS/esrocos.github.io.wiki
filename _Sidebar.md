@@ -6,7 +6,7 @@
       * [Configuration Options](Configuration-Options)
 * Tutorials
    * [Develop a reusable component](tutorial_component_development)
-   * [Third party library integration](Third-party-library)
+   * [Third party library integration](Third-party-library-integration)
    * [Esrocos system integration](system-Integration)
 * Core
    * [Base Types with varying size](pseudo_dynamic_data_types)
