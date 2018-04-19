@@ -1,9 +1,7 @@
-In this tutorial we will learn two things:
-* How to add a third party dependency to an ESROCOS project
-* How to reuse previously developed components
+In this tutorial we will learn how to add a third party dependency to an ESROCOS component
 
 Prerequisites:
-Please make sure a camera device with id 0 (``video0``) is available on your machine. In a VirtualBox System, this is possible with the extension package under the PUEL licence.
+Please make sure a camera device with id 0 (``video0``) is available on your machine. On a VirtualBox system, this is possible with the extension package under the PUEL licence, on a docker image it can be achieved by editing the ``docker run`` call. 
 
 >
 > **HINT:** If you're using the TASTE-VM with VirtualBox, you'll maybe need the *VirtualBox Oracle VM VirtualBox Extension Pack* to enable USB 2.2 / USB 3.0 to get a USB camera to work. The VirtualBox Extension Pack is available for Download at the  [VirtualBox Website](https://www.virtualbox.org/wiki/Downloads).
@@ -14,23 +12,18 @@ Please make sure a camera device with id 0 (``video0``) is available on your mac
 ## Create a Component
 If you do not know how to create an ESROCOS component, please have a look into the [previous tutorial](tutorial_component_development).
 
-* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial_camera_capture``
-* You won't need *OS dependencies*. When asked for *package dependencies*, enter ``types/base`` and ``external/opencv``.
+* Go to the esrocos folder and create a new project ``esrocos_create_project tutorial-cam_capture``
+* When asked for *package dependencies*, enter ``types/base`` and ``external/static_opencv``.
 * Checkout and install dependencies via ``esrocos_fetch_dependencies``
 
 Open the taste GUI via ``esrocos_edit_project``
 
-* Add a function ``camera`` edit its properties and set the language to ``cpp``
+* Add a function ``camera``, edit its properties and set the language to ``cpp``
 * Add a sporadically called PI and name it ``capture``
-* Right click on the Interface entry and select ``import InterfaceView``
-* Go to ``~/tools-inst/share/component_library/tutorial_driver`` and select ``interfaceview.aadl``
-* Add a driver component to the canvas and connect it with the PI of the camera function
-
-Switch to the DeploymentView Canvas and add a x86 Linux core to the Deployment, then rightclick on the node and use the ``bind all`` function to add both functions to the deployment system.
 
 Then leave the gui and generate the code skeletons with ``esrocos_generate_skeletons``
 
-Then cd into the newly created camera folder and edit the ``camera.cc`` file to look like this:
+``cd`` into the newly created camera folder and edit the ``camera.cc`` file to look like this:
 
 ```
 #include "camera.h"
@@ -75,19 +68,23 @@ For more information on autoproj see the [here](autoproj)
 To include OpenCV in the build process additional steps are neccesary: The esrocos build process augments the taste-build process, which builds the system as a whole. Therefore all the linking information of all system components and their respective (sub)dependencies have to be collected and provided to the taste build tools. To that end, ESROCOS utilizes pkg-config and cmake: In the project directory you will find a ``CMakeLists.txt`` which you have to edit to as follows:
 
 ```
-cmake_minimum_required(VERSION 3.0.2)
+cmake_minimum_required(VERSION 3.2)
 
-project(tutorial_cameracapture)
+project(tutorial-cam_capture)
 
 include($ENV{ESROCOS_CMAKE})
 
-esrocos_add_dependency(opencv)
+esrocos_init()
 
-esrocos_install_dependency_info()
+esrocos_export_function("cam-capture" "tutorial/cam-capture")
+
+esrocos_export_pkg-config_info( VERSION 1.0
+                                DESCRIPTION "none"
+                                REQUIRES opencv
+                              ) 
 ```
-Calling ``amake`` executes the cmake script and creates a new file in the project folder: ``linkings.yml`` which contains a list of files which have to be linked by the build tool. Then it will proceed to configure and call the build script which then assembles your project.
 
-Execute ``./binary.c/binaries/x86_platform``
+These commands will export your function to be reused and add an pkg-config file containing the linking information for the builder.
 
 Congratulations, you successfully added an external dependency to an ESROCOS component.
 
