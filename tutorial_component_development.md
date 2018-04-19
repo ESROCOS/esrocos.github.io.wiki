@@ -59,6 +59,10 @@ void driver_PI_clock()
 
 ```
 
+Go back to edit mode via ``esrocos_edit_project``:
+
+* In the Interface view editor, double-click on the function to edit the properties, right click on Source Text and select the file named "driver.zip" that you just created.
+
 # Prepare CMakeLists.txt
 
 The building and installation of ESROCOS relies on CMake. That's why you find a CMakeLists.txt template in your projects folder. Edit it with your favourite text editor and make sure it has the following contents:
