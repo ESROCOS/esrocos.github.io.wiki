@@ -11,3 +11,4 @@
    * [Publish your component](tutorial_publish_component)
 * Core
    * [Base Types with varying size](pseudo_dynamic_data_types)
+   * [Compiling for LEON targets](Compiling-for-LEON-targets)
