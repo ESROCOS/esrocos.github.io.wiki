@@ -58,7 +58,7 @@ void driver_PI_clock()
 }
 
 ```
-
+Type `amake` to compile the code.
 Go back to edit mode via ``esrocos_edit_project``:
 
 * In the Interface view editor, double-click on the function to edit the properties, right click on Source Text and select the file named "driver.zip" that you just created.
