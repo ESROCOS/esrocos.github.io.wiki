@@ -4,6 +4,7 @@
    * [Workspace layout](workspace)
    * [Autoproj](autoproj)
       * [Configuration Options](Configuration-Options)
+   * [Setup in a VM](Set-up-of-a-Virtual-Machine-for-ESROCOS)
 * Tutorials
    * [Develop a reusable component](tutorial_component_development)
    * [Third party library integration](Third-party-library-integration)
