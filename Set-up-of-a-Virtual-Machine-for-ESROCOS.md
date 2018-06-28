@@ -1,0 +1,88 @@
+# Platform selection and rationale
+
+The usage of a Virtual Machine (VM) to develop ESROCOS facilitatates the integration of the work of the project participants by providing a common development environment with the external dependencies already installed.
+
+The ESROCOS software has the following dependencies that must be installed before:
+
+* The [TASTE framework](https://taste.tuxfamily.org/). TASTE follows a rolling release strategy, so the current version should be installed.
+* The [ROS framework](http://wiki.ros.org/). The version ROS 'Melodic Morenia' version (latest LTS release) should be used.
+
+Initially, a VM with Ubuntu 16.04 LTS was proposed as reference development platform. However, due to package inconsistencies, this was replaced with a VM based on [Debian 9 64-bit](https://www.debian.org/distrib/).
+
+The reason is that Debian 9 is the reference platform for the TASTE framework (the current TASTE version targets Debian 32-bit, but it will migrate to 64-bit in the near future). In addition, Debian 9 is a supported platform for ROS Melodic.
+
+# Setup of the VM
+## Preliminary setup
+
+The specific steps needed to install TASTE in a Debian 9 VM are detailed below. These steps assume a Debian 9 system with a user named `esrocos`.
+
+Before installing TASTE and ROS, it is necessary to do some initial configuration and install some packages in the system.
+
+1. Install `sudo`, then use the command `visudo` to add the user 'esrocos' to the `/etc/sudoers` file:
+```
+$ su
+$ apt-get install sudo
+$ visudo
+$ exit
+```
+2. Make `/bin/bash` the default shell (which by default is `dash`); this is needed by the TASTE install scripts:
+```
+$ sudo rm /bin/sh
+$ sudo ln -s /bin/bash /bin/sh
+```
+3. Install Git, dirmngr (the latter is needed to install ROS):
+```
+$ sudo apt-get install git dirmngr
+```
+
+## Installing TASTE
+
+The generic TASTE installation instructions can be found [here](https://taste.tuxfamily.org/). The TASTE framework is installed in the user's home directory.
+
+> TASTE must be installed in the fixed paths `$HOME/tool-src` and `$HOME/tool-inst`. Do not modify the paths indicated below.
+
+1. Clone the main TASTE repository:
+```
+git clone https://gitrepos.estec.esa.int/taste/taste-setup.git tool-src
+```
+2. Update TASTE to the latest versions of its components and install the binary tools in the `~/tool-inst` directory using the `Update-TASTE.sh` script (note that `/bin/bash` must have been set as default shell; see above):
+```
+$ cd ~/tool-src
+$ sudo -EH ./Update-TASTE.sh
+```
+3. Change the ownership of the files created by the update script to the user 'esrocos':
+```
+$ sudo chown -R esrocos:esrocos ~/tool-src ~/tool-inst ~/.local
+```
+4. Set up the account configuration to load the `.bashrc.taste` at shell startup, to set the environment variables for TASTE. Add the following lines to the file `~/.bashrc`:
+```
+# TASTE environment
+source ~/.bashrc.taste
+```
+> After the initial TASTE installation, the tools can be updated by repeating steps 2 and 3.
+
+ESROCOS makes use of some TASTE features and bug fixes that have not yet been incorporated to the mainline. At the time of writing, these features can be installed by using the **branch TASTE-9.1** of the main TASTE repository. To do this, **step 2** should be modified as follows:
+```
+$ cd ~/tool-src
+$ git checkout TASTE-9.1
+$ sudo -EH ./Update-TASTE.sh
+```
+
+## Install ROS 'Melodic'
+
+**TO-DO**
+
+
+## Install Ruby
+The ESROCOS install process uses `autoproj`, which needs Ruby (version > 2.1). Install the following:
+```
+$ sudo apt-get install ruby2.3-dev
+```
+
+# Additional configuration information
+## Proxy settings
+
+**TO-DO**
+
+
+
