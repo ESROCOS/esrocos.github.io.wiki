@@ -70,8 +70,51 @@ $ sudo -EH ./Update-TASTE.sh
 
 ## Install ROS 'Melodic'
 
-**TO-DO**
+ESROCOS includes some capabilities to interact with ROS components and tools, so that space robotics applications can levarage existing assets. To use these capabilities, a ROS installation is required.
 
+> Due to a dependency conflict between OROCOS and ROS in Debian 9, ROS should be installed from source and it should be avoided to install unnecessary packages. The conflict affects the Debian package for `libssl-dev`. In the current version of Debian 9, OmniORB-4 (used by OROCOS) requires libssl 1.0, while some ROS packages require libssl 1.1. While it both versions can be installed simultaneously, the devlopment files of `libssl-dev` for versions 1.0 and 1.1 are incompatible.
+>
+> Fortunately, this incompatibility affects only the build stage. Once ROS is built, the conflicting package can be r
+removed without affecting the operation of the system.
+
+The detailed instructions to install ROS 'Melodic' from sources can be found [here](http://wiki.ros.org/melodic/Installation/Source).
+
+The installation for use with ESROCOS is described below:
+
+1. Install build requisites:
+```
+$ sudo apt-get install python-rosdep python-rosinstall-generator python-wstool python-rosinstall build-essential
+```
+2. Initialize `rosdep`:
+```
+$ sudo rosdep init
+$ rosdep update
+```
+3. Create a `catkin` workspace (the recommended location is `~/ros_catkin_ws`):
+```
+$ mkdir ~/ros_catkin_ws
+$ cd ~/ros_catkin_ws
+```
+4. Prepare the installation with the required packages. The recommended setup is a barebones ROS installation (**ros_comm**), with a set of visualization tools (**rviz**, **rqt**) and URDF support (**xacro**):
+```
+$ rosinstall_generator ros_comm rviz rqt xacro --rosdistro melodic --deps --tar > melodic-esrocos.rosinstall
+$ wstool init -j8 src melodic-esrocos.rosinstall
+```
+> If `wstool init` fails or is interrupted, it can be resumed by running `wstool update -j 4 -t src`.
+5. Resolve dependencies:
+```
+$ rosdep install --from-paths src --ignore-src --rosdistro melodic
+```
+> Check if the dependencies will **remove** any package, which is an indication of possible conflicts.
+6. Build the `catkin` workspace:
+```
+$ ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release
+```
+To load the installed ROS environment and use the available tools and components, use the following command:
+```
+$ source ~/ros_catkin_ws/install_isolated/setup.bash
+```
+> Once ROS is installed, the ESROCOS setup will remove the conflicting packages preventing ROS from being built again. If rebuilding ROS is needed, repeat **step 5** and remove the conflicting packages. On the ESROCOS side, running `autoproj osdeps` will invert the process. `apt-get` can be used to remove specific conflicting packages, such as `libssl-dev`.
 
 ## Install Ruby
 The ESROCOS install process uses `autoproj`, which needs Ruby (version > 2.1). Install the following:
@@ -82,7 +125,31 @@ $ sudo apt-get install ruby2.3-dev
 # Additional configuration information
 ## Proxy settings
 
-**TO-DO**
+If your local network uses a proxy, it will be necessary to configure the Debian system to enable the tools that require Internet access to work (Git, apt-get, etc.).
 
+In the Debian 9 system, the proxy must be set in the following places:
 
+1. Environment variables in the user's shell configuration file, `~/.bashrc` (define both uppercase and lowercase, just in... case):
+```
+export http_proxy="<PROXY_URL>:<PORT>/"
+export https_proxy="<PROXY_URL>:<PORT>/"
+export ftp_proxy="<PROXY_URL>:<PORT>/"
+export HTTP_PROXY="<PROXY_URL>:<PORT>/"
+export HTTPS_PROXY="<PROXY_URL>:<PORT>/"
+export FTP_PROXY="<PROXY_URL>:<PORT>/"
+```
+2. Global Git configuration for the user, in the `~/.gitconfig` file:
+```
+[http]
+    proxy = <PROXY_URL>:<PORT>
+[https]
+    proxy = <PROXY_URL>:<PORT>
+```
+3. System apt settings in `/etc/apt/apt.conf.d/80proxy` (create the file if it does not exist):
+```
+Acquire::http::proxy "<PROXY_URL>:<PORT>/";
+Acquire::ftp::proxy "<PROXY_URL>:<PORT>/";
+Acquire::https::proxy "<PROXY_URL>:<PORT>/";
+```
+4. System settings, accessible from the desktop menu, e.g., at _System > Preferences > Internet and Network > Network Proxy_ (the location might vary depending on the selecteddesktop manager).
 
