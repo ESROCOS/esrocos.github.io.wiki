@@ -110,9 +110,10 @@ $ rosdep install --from-paths src --ignore-src --rosdistro melodic
 ```
 $ ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release
 ```
-To load the installed ROS environment and use the available tools and components, use the following command:
+To load the installed ROS environment and use the available tools and components, load the file `~/ros_catkin_ws/install_isolated/setup.bash`. It is recommended to do this in the `~/.bashrc` file, so that the ROS environment is set up automatically. To do this, add the following lines to `~/.bashrc`:
 ```
-$ source ~/ros_catkin_ws/install_isolated/setup.bash
+# Load ROS environment
+source ~/ros_catkin_ws/install_isolated/setup.bash
 ```
 > Once ROS is installed, the ESROCOS setup will remove the conflicting packages preventing ROS from being built again. If rebuilding ROS is needed, repeat **step 5** and remove the conflicting packages. On the ESROCOS side, running `autoproj osdeps` will invert the process. `apt-get` can be used to remove specific conflicting packages, such as `libssl-dev`.
 
