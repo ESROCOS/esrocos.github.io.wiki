@@ -65,7 +65,7 @@ ESROCOS makes use of some TASTE features and bug fixes that have not yet been in
 ```
 $ cd ~/tool-src
 $ git checkout TASTE-9.1
-$ sudo -EH ./Update-TASTE.sh
+$ sudo -E ./Update-TASTE.sh
 ```
 
 ## Install ROS 'Melodic'
@@ -87,7 +87,7 @@ $ sudo apt-get install python-rosdep python-rosinstall-generator python-wstool p
 ```
 2. Initialize `rosdep`:
 ```
-$ sudo rosdep init
+$ sudo -E rosdep init
 $ rosdep update
 ```
 3. Create a `catkin` workspace (the recommended location is `~/ros_catkin_ws`):
