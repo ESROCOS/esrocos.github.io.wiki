@@ -48,7 +48,7 @@ git clone https://gitrepos.estec.esa.int/taste/taste-setup.git tool-src
 2. Update TASTE to the latest versions of its components and install the binary tools in the `~/tool-inst` directory using the `Update-TASTE.sh` script (note that `/bin/bash` must have been set as default shell; see above):
 ```
 $ cd ~/tool-src
-$ sudo -EH ./Update-TASTE.sh
+$ sudo -E ./Update-TASTE.sh
 ```
 3. Change the ownership of the files created by the update script to the user 'esrocos':
 ```
