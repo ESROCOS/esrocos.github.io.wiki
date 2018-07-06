@@ -103,7 +103,7 @@ $ wstool init -j8 src melodic-esrocos.rosinstall
 > If `wstool init` fails or is interrupted, it can be resumed by running `wstool update -j 4 -t src`.
 5. Resolve dependencies:
 ```
-$ rosdep install --from-paths src --ignore-src --rosdistro melodic
+$ rosdep install --from-paths src --ignore-src --os=debian:stretch --rosdistro melodic
 ```
 > Check if the dependencies will **remove** any package, which is an indication of possible conflicts.
 6. Build the `catkin` workspace:
