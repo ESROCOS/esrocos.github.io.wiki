@@ -81,34 +81,34 @@ The detailed instructions to install ROS 'Melodic' from sources can be found [he
 
 The installation for use with ESROCOS is described below:
 
-1. Open a new terminal (this is necessary to avoid that the ESROCOS autoproj environment interferes with the build).
+**IMPORTANT:** Run the setup in a new terminal (this is necessary to avoid that the ESROCOS autoproj environment interferes with the build).
 
-2. Install build requisites:
+1. Install build requisites:
 ```
 $ sudo apt-get install python-rosdep python-rosinstall-generator python-wstool python-rosinstall build-essential
 ```
-3. Initialize `rosdep`:
+2. Initialize `rosdep`:
 ```
 $ sudo -E rosdep init
 $ rosdep update
 ```
-4. Create a `catkin` workspace (the recommended location is `~/ros_catkin_ws`):
+3. Create a `catkin` workspace (the recommended location is `~/ros_catkin_ws`):
 ```
 $ mkdir ~/ros_catkin_ws
 $ cd ~/ros_catkin_ws
 ```
-5. Prepare the installation with the required packages. The recommended setup is a barebones ROS installation (**ros_comm**), with a set of visualization tools (**rviz**, **rqt**) and URDF support (**xacro**):
+4. Prepare the installation with the required packages. The recommended setup is a barebones ROS installation (**ros_comm**), with a set of visualization tools (**rviz**, **rqt**) and URDF support (**xacro**):
 ```
-$ rosinstall_generator ros_comm rviz rqt xacro --rosdistro melodic --deps --tar > melodic-esrocos.rosinstall
+$ rosinstall_generator ros_comm rviz rqt xacro joint_state_publisher robot_state_publisher --rosdistro melodic --deps --tar > melodic-esrocos.rosinstall
 $ wstool init -j8 src melodic-esrocos.rosinstall
 ```
 > If `wstool init` fails or is interrupted, it can be resumed by running `wstool update -j 4 -t src`.
-6. Resolve dependencies:
+5. Resolve dependencies:
 ```
 $ rosdep install --from-paths src --ignore-src --os=debian:stretch --rosdistro melodic
 ```
 > Check if the dependencies will **remove** any package, which is an indication of possible conflicts.
-7. Build the `catkin` workspace:
+6. Build the `catkin` workspace:
 ```
 $ ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release
 ```
