@@ -1,8 +1,8 @@
 # Platform selection and rationale
 
-The usage of a Virtual Machine (VM) to develop ESROCOS facilitatates the integration of the work of the project participants by providing a common development environment with the external dependencies already installed.
+The usage of a Virtual Machine (VM) to develop ESROCOS facilitates the integration of the work of the project participants by providing a common development environment with the external dependencies already installed.
 
-The ESROCOS software has the following dependencies that must be installed before:
+The ESROCOS software has the following dependencies that must be installed beforehand:
 
 * The [TASTE framework](https://taste.tuxfamily.org/). TASTE follows a rolling release strategy, so the current version should be installed.
 * The [ROS framework](http://wiki.ros.org/). The version ROS 'Melodic Morenia' version (latest LTS release) should be used.
@@ -43,7 +43,7 @@ The generic TASTE installation instructions can be found [here](https://taste.tu
 
 1. Clone the main TASTE repository:
 ```
-git clone https://gitrepos.estec.esa.int/taste/taste-setup.git tool-src
+$ git clone https://gitrepos.estec.esa.int/taste/taste-setup.git tool-src
 ```
 2. Update TASTE to the latest versions of its components and install the binary tools in the `~/tool-inst` directory using the `Update-TASTE.sh` script (note that `/bin/bash` must have been set as default shell; see above):
 ```
@@ -70,12 +70,11 @@ $ sudo -E ./Update-TASTE.sh
 
 ## Install ROS 'Melodic'
 
-ESROCOS includes some capabilities to interact with ROS components and tools, so that space robotics applications can levarage existing assets. To use these capabilities, a ROS installation is required.
+ESROCOS includes some capabilities to interact with ROS components and tools, so that space robotics applications can leverage existing assets. To use these capabilities, a ROS installation is required.
 
-> Due to a dependency conflict between OROCOS and ROS in Debian 9, ROS should be installed from source and it should be avoided to install unnecessary packages. The conflict affects the Debian package for `libssl-dev`. In the current version of Debian 9, OmniORB-4 (used by OROCOS) requires libssl 1.0, while some ROS packages require libssl 1.1. While it both versions can be installed simultaneously, the devlopment files of `libssl-dev` for versions 1.0 and 1.1 are incompatible.
+> Due to a dependency conflict between OROCOS and ROS in Debian 9, ROS should be installed from source and it should be avoided to install unnecessary packages. The conflict affects the Debian package `libssl-dev`. In the current version of Debian 9, OmniORB-4 (used by OROCOS) requires libssl 1.0, while some ROS packages require libssl 1.1. While it both versions can be installed simultaneously, the development files of `libssl-dev` for versions 1.0 and 1.1 are incompatible.
 >
-> Fortunately, this incompatibility affects only the build stage. Once ROS is built, the conflicting package can be r
-removed without affecting the operation of the system.
+> Fortunately, this incompatibility affects only the build stage. Once ROS is built, the conflicting package can be removed without affecting the operation of the system.
 
 The detailed instructions to install ROS 'Melodic' from sources can be found [here](http://wiki.ros.org/melodic/Installation/Source).
 
@@ -92,7 +91,7 @@ $ sudo apt-get install python-rosdep python-rosinstall-generator python-wstool p
 $ sudo -E rosdep init
 $ rosdep update
 ```
-3. Create a `catkin` workspace (the recommended location is `~/ros_catkin_ws`):
+3. Create a `catkin` workspace (the suggested location is `~/ros_catkin_ws`):
 ```
 $ mkdir ~/ros_catkin_ws
 $ cd ~/ros_catkin_ws
@@ -112,7 +111,7 @@ $ rosdep install --from-paths src --ignore-src --os=debian:stretch --rosdistro m
 ```
 $ ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release
 ```
-To load the installed ROS environment and use the available tools and components, load the file `~/ros_catkin_ws/install_isolated/setup.bash`. It is recommended to do this in the `~/.bashrc` file, so that the ROS environment is set up automatically. To do this, add the following lines to `~/.bashrc`:
+To load the installed ROS environment and use the available tools and components, load the file `~/ros_catkin_ws/install_isolated/setup.bash`. It is possible to do this in the `~/.bashrc` file, so that the ROS environment is set up automatically. To do this, add the following lines to `~/.bashrc`:
 ```
 # Load ROS environment
 source ~/ros_catkin_ws/install_isolated/setup.bash
@@ -154,5 +153,5 @@ Acquire::http::proxy "<PROXY_URL>:<PORT>/";
 Acquire::ftp::proxy "<PROXY_URL>:<PORT>/";
 Acquire::https::proxy "<PROXY_URL>:<PORT>/";
 ```
-4. System settings, accessible from the desktop menu, e.g., at _System > Preferences > Internet and Network > Network Proxy_ (the location might vary depending on the selecteddesktop manager).
+4. System settings, accessible from the desktop menu, e.g., at _System > Preferences > Internet and Network > Network Proxy_ (the location might vary depending on the selected desktop manager).
 
