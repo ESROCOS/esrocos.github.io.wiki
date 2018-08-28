@@ -15,11 +15,11 @@ _NOTE: Currently the RTEMS 5.1 version is provided by the development branch of 
 TASTE applications targetting the GR740 board should use the following processors in the Deployment View:
 
 * gr704.rtems51_posix for using RTEMS as RTOS
-* _TBC_ for using the AIR hypervisor
+* leon3.AIR for using the AIR hypervisor
 
 Once the processor is selected and the desired software functions are allocated to the processor, the TASTE build process takes care of everything and produces a binary that can be loaded in the target board.
 
-The user of ESROCOS can create TASTE models into the workspace (_TODO: add reference_). Autoproj builds the models using the TASTE build process. The product of the build may include a combination of executables and scripts for different targets (Linux applications, Linux GUIs, RTEMS, etc.), according to the architecture of the application.
+The user of ESROCOS can create TASTE models into the workspace. Autoproj builds the models using the TASTE build process. The product of the build may include a combination of executables and scripts for different targets (Linux applications, Linux GUIs, RTEMS, etc.), according to the architecture of the application.
 
 ## Building libraries
 
