@@ -155,3 +155,11 @@ Acquire::https::proxy "<PROXY_URL>:<PORT>/";
 ```
 4. System settings, accessible from the desktop menu, e.g., at _System > Preferences > Internet and Network > Network Proxy_ (the location might vary depending on the selected desktop manager).
 
+## TinyXML2 issue in ROS on Debian 9
+
+The version of TinyXML2 currently included in Debian 9 (package libtinyxml2 version 4.0.1-1) contains a bug that affects the operation of ROS. The issue manifest in errors parsing the `manifest.xml` files of the ROS packages.
+
+This issue can be solved by installing a newer version of the package, e.g., `libtinyxml2-4_4.0.1-2_amd64.deb` for Debian 64 bit, which can be downloaded from [here](http://repos.ros.org/repos/ros_bootstrap/pool/main/t/tinyxml2/). The package can be manually installed with the `dpkg -i` command.
+
+Installing this package may cause conflicts with the package `libtinyxml-dev`. If necessary, it is possible to switch between the two packages.
+
