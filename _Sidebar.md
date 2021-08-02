@@ -6,7 +6,7 @@
       * [Configuration Options](Configuration-Options)
    * [Setup in a VM](Set-up-of-a-Virtual-Machine-for-ESROCOS)
 * Tutorials
-   * [Develop a reusable component](Tutorial:-Component-Development)
+   * [Develop a reusable component](Tutorial: Component Development)
    * [Third party library integration](Tutorial:-Third-Party-Library-Integration)
    * [Esrocos system integration](Tutorial:-System-Integration)
    * [Publish your component](Tutorial:-Share-a-Component)
