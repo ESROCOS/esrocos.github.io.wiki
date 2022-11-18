@@ -59,7 +59,7 @@ void camera_PI_capture(void)
 }
 ```
 
-In the ``CMakeLists.txt`` located in the ``model`` directory of your project, change the reference to the default ``hello_world`` source directory to the ``driver`` source directory.
+In the ``CMakeLists.txt`` located in the ``model`` directory of your project, change the reference to the default ``hello_world`` source directory to the ``camera`` source directory.
 
 Run ``amake``. Similarly to the previous tutorial, add the ``camera.zip`` to the ``source text`` property of the ``camera`` TASTE function. Run ``amake`` again.
 
