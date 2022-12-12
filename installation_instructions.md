@@ -118,3 +118,6 @@ You will require a working TASTE installation. Currently, we suggest you to use 
 </p>
 
 -->
+
+## Questions, issues and support
+For support related to ESROCOS please contact esrocos@gmv.com
