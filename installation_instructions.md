@@ -120,4 +120,4 @@ You will require a working TASTE installation. Currently, we suggest you to use 
 -->
 
 ## Questions, issues and support
-For support related to ESROCOS please contact esrocos@gmv.com
+For support related to ESROCOS please contact esrocos_support@gmv.com
