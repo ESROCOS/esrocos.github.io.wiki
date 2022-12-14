@@ -13,4 +13,4 @@ ESROCOS stands for European Space Robotics Control and Operating System (ESROCOS
 More information about the EU Project can be found at The [official ESROCOS Website](http://www.h2020-esrocos.eu/).
 
 ### Questions, issues and support
-For support regarding ESROCOS, please contact esrocos@gmv.com
+For support regarding ESROCOS, please contact esrocos_support@gmv.com
